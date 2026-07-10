@@ -1,0 +1,16 @@
+- generic [active] [ref=e1]:
+  - main [ref=e2]:
+    - generic [ref=e3]:
+      - navigation "Primary navigation" [ref=e4]:
+        - link "Canadian Stats home" [ref=e5] [cursor=pointer]:
+          - /url: /
+          - text: Canadian Stats
+        - generic [ref=e6]:
+          - link "Stats" [ref=e7] [cursor=pointer]:
+            - /url: /
+          - link "Calculator" [ref=e8] [cursor=pointer]:
+            - /url: /calculator
+      - generic [ref=e10]:
+        - paragraph [ref=e11]: Canadian affordability stats
+        - heading "Where Canadian provinces stand" [level=1] [ref=e12]
+  - alert [ref=e20]

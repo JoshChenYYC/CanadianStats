@@ -1,0 +1,5 @@
+[    1120ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://127.0.0.1:3001/_next/static/css/app/layout.css?v=1783298381839:0
+[    1140ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://127.0.0.1:3001/_next/static/chunks/webpack.js?v=1783298381839:0
+[    1142ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://127.0.0.1:3001/_next/static/chunks/main-app.js?v=1783298381839:0
+[    1143ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://127.0.0.1:3001/_next/static/chunks/app-pages-internals.js:0
+[    1144ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://127.0.0.1:3001/_next/static/chunks/app/page.js:0

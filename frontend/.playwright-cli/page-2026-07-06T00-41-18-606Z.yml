@@ -1,0 +1,116 @@
+- generic [active] [ref=e1]:
+  - main [ref=e2]:
+    - generic [ref=e3]:
+      - navigation "Primary navigation" [ref=e4]:
+        - link "Canadian Stats home" [ref=e5] [cursor=pointer]:
+          - /url: /
+          - text: Canadian Stats
+        - generic [ref=e6]:
+          - link "Stats" [ref=e7] [cursor=pointer]:
+            - /url: /
+          - link "Calculator" [ref=e8] [cursor=pointer]:
+            - /url: /calculator
+      - generic [ref=e10]:
+        - paragraph [ref=e11]: Calculator
+        - heading "How cooked are you?" [level=1] [ref=e12]
+        - paragraph [ref=e13]: Enter your own numbers after checking the province-level benchmarks.
+      - generic [ref=e14]:
+        - generic [ref=e15]:
+          - generic [ref=e16]:
+            - paragraph [ref=e17]: Calculator
+            - heading "Your details" [level=2] [ref=e18]
+            - paragraph [ref=e19]: Use rough numbers. Nothing is saved.
+          - generic [ref=e20]:
+            - generic [ref=e21]:
+              - generic [ref=e22]:
+                - text: Age
+                - button "About Age" [ref=e23] [cursor=pointer]:
+                  - generic [ref=e24]: "?"
+                  - 'tooltip "Used in two ways: the income percentile uses tighter Census age bands like 20 to 24 or 25 to 29, while the benchmark chart still uses broader current Statistics Canada age bands."'
+              - spinbutton "Age About Age" [ref=e25]
+            - generic [ref=e26]:
+              - generic [ref=e27]:
+                - text: Province
+                - button "About Province" [ref=e28] [cursor=pointer]:
+                  - generic [ref=e29]: "?"
+                  - tooltip "Province is still the base comparison layer for income and resilience, and it also acts as the fallback for rent when no city or metro area is selected."
+              - combobox "Province About Province" [ref=e30]:
+                - option "Select a province" [selected]
+                - option "Newfoundland and Labrador"
+                - option "Prince Edward Island"
+                - option "Nova Scotia"
+                - option "New Brunswick"
+                - option "Quebec"
+                - option "Ontario"
+                - option "Manitoba"
+                - option "Saskatchewan"
+                - option "Alberta"
+                - option "British Columbia"
+            - generic [ref=e31]:
+              - generic [ref=e32]:
+                - text: City or metro area
+                - button "About City or metro area" [ref=e33] [cursor=pointer]:
+                  - generic [ref=e34]: "?"
+                  - tooltip "Optional. If you choose a city or metro area, the calculator uses that 2025 CMHC rent benchmark. Otherwise it falls back to the province benchmark."
+              - combobox "City or metro area About City or metro area" [ref=e35]:
+                - option "Province-wide benchmark" [selected]
+            - generic [ref=e36]:
+              - generic [ref=e37]:
+                - text: Annual income
+                - button "About Annual income" [ref=e38] [cursor=pointer]:
+                  - generic [ref=e39]: "?"
+                  - tooltip "Compared against 2024 median employment income from Statistics Canada. This is gross individual employment income, not take-home pay."
+              - spinbutton "Annual income About Annual income" [ref=e40]
+            - generic [ref=e41]:
+              - generic [ref=e42]:
+                - text: Monthly rent
+                - button "About Monthly rent" [ref=e43] [cursor=pointer]:
+                  - generic [ref=e44]: "?"
+                  - tooltip "Compared against a 2025 CMHC 1-bedroom median rent benchmark. If you choose a city or metro area, that benchmark is used; otherwise the calculator falls back to a province benchmark."
+              - spinbutton "Monthly rent About Monthly rent" [ref=e45]
+            - generic [ref=e46]:
+              - generic [ref=e47]:
+                - text: Savings and investments
+                - button "About Savings and investments" [ref=e48] [cursor=pointer]:
+                  - generic [ref=e49]: "?"
+                  - tooltip "Include cash savings and investment accounts here if that is how you think about your savings. The calculator still interprets this mainly as money you could realistically access, so home equity and locked-in assets are not a clean fit."
+              - spinbutton "Savings and investments About Savings and investments" [ref=e50]
+            - generic [ref=e51]:
+              - generic [ref=e52]:
+                - text: Total debt
+                - button "About Total debt" [ref=e53] [cursor=pointer]:
+                  - generic [ref=e54]: "?"
+                  - tooltip "Used as a drag on your financial position. The calculator does not yet separate student debt, consumer debt, or mortgages."
+              - spinbutton "Total debt About Total debt" [ref=e55]
+            - button "Calculate score" [ref=e57] [cursor=pointer]
+        - generic [ref=e58]:
+          - generic [ref=e59]:
+            - generic [ref=e60]:
+              - generic [ref=e61]:
+                - paragraph [ref=e62]: Result
+                - paragraph [ref=e63]: "--"
+                - paragraph [ref=e64]:
+                  - text: estimated percentile
+                  - button "About estimated percentile" [ref=e65] [cursor=pointer]:
+                    - generic [ref=e66]: "?"
+                    - tooltip "This estimates where your inputs land relative to the current benchmark model. It is a directional score, not a formal financial assessment."
+              - generic [ref=e67]:
+                - generic [ref=e68]: Ready
+                - generic [ref=e69]: No score yet
+            - paragraph [ref=e70]: Enter your details and calculate to see the result.
+          - generic [ref=e71]:
+            - generic [ref=e72]:
+              - paragraph [ref=e73]: Breakdown
+              - heading "Key factors" [level=2] [ref=e74]
+            - paragraph [ref=e75]: Run a calculation to see which inputs matter most.
+        - generic [ref=e76]:
+          - generic [ref=e77]:
+            - paragraph [ref=e78]: Benchmarks
+            - heading "Want the full stats?" [level=2] [ref=e79]
+            - paragraph [ref=e80]: The score uses Census income percentile cutpoints, 2024 income medians, 2025 CMHC rent benchmarks, and 2023 asset resilience context.
+          - link "Open stats dashboard" [ref=e81] [cursor=pointer]:
+            - /url: /
+          - generic [ref=e82]:
+            - paragraph [ref=e83]: "Sources: Statistics Canada 2021 Census income percentile cutpoints for employment income, Statistics Canada 2024 provincial median employment income for the chart, CMHC 2025 1-bedroom rent benchmarks, and Statistics Canada 2023 asset resilience."
+            - paragraph [ref=e84]: Uses city rent where available, otherwise a province benchmark, and does not yet include taxes, household size, childcare, transportation, or debt-type differences.
+  - alert [ref=e85]

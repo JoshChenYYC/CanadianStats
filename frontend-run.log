@@ -1,0 +1,31 @@
+
+> fullstack-frontend@0.1.0 dev
+> next dev
+
+  ▲ Next.js 14.2.35
+  - Local:        http://localhost:3000
+  - Environments: .env.local
+
+ ✓ Starting...
+ ✓ Ready in 1286ms
+ ○ Compiling / ...
+ ✓ Compiled / in 1744ms (490 modules)
+ GET / 200 in 1824ms
+ GET /_next/static/webpack/db9a4e048338a7e6.webpack.hot-update.json 404 in 1860ms
+ GET / 200 in 47ms
+ GET / 200 in 33ms
+ GET / 200 in 60ms
+ GET / 200 in 99ms
+ ✓ Compiled in 241ms (469 modules)
+ ✓ Compiled in 248ms (469 modules)
+ ✓ Compiled in 246ms (469 modules)
+ ✓ Compiled in 230ms (469 modules)
+ ✓ Compiled in 206ms (469 modules)
+ GET / 200 in 74ms
+ GET / 200 in 53ms
+ ✓ Compiled in 2.1s (487 modules)
+ ✓ Compiled /_not-found in 454ms (458 modules)
+ ○ Compiling /_error ...
+ ✓ Compiled /_error in 2.7s (685 modules)
+ GET / 404 in 3382ms
+[?25h
