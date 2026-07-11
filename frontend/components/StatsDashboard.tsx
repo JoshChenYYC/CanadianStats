@@ -1,6 +1,8 @@
 'use client';
 
+import NumberFlow from '@number-flow/react';
 import Link from 'next/link';
+import type { CSSProperties } from 'react';
 import { useCallback, useEffect, useState } from 'react';
 
 type ScoreSource = {
@@ -45,6 +47,17 @@ const currency = new Intl.NumberFormat('en-CA', {
 const percent = new Intl.NumberFormat('en-CA', {
   maximumFractionDigits: 1,
 });
+
+const currencyFlowFormat: Intl.NumberFormatOptions = {
+  style: 'currency',
+  currency: 'CAD',
+  currencyDisplay: 'narrowSymbol',
+  maximumFractionDigits: 0,
+};
+
+const percentFlowFormat: Intl.NumberFormatOptions = {
+  maximumFractionDigits: 1,
+};
 
 export default function StatsDashboard() {
   const [data, setData] = useState<BenchmarksResponse | null>(null);
@@ -225,12 +238,14 @@ export default function StatsDashboard() {
       <div className="stats-grid">
         <StatCard
           label={`${selectedAgeLabel} median income`}
-          value={currency.format(selectedIncome)}
+          value={selectedIncome}
+          format={currencyFlowFormat}
           note={`Rank #${incomeRank} of ${totalProvinces}, higher is better`}
         />
         <StatCard
           label="Median 1-bedroom rent"
-          value={currency.format(selectedRent)}
+          value={selectedRent}
+          format={currencyFlowFormat}
           note={
             selectedRentArea
               ? `Province rank #${rentRank}; ${rentAreaLabel} is rent-only`
@@ -239,7 +254,9 @@ export default function StatsDashboard() {
         />
         <StatCard
           label="Rent share of income"
-          value={`${percent.format(selectedRentShare)}%`}
+          value={selectedRentShare}
+          format={percentFlowFormat}
+          suffix="%"
           note={
             selectedRentArea
               ? `Province rank #${rentShareRank} is ${percent.format(provinceRentShare)}%; city rent only`
@@ -248,7 +265,9 @@ export default function StatsDashboard() {
         />
         <StatCard
           label="Asset resilience"
-          value={`${percent.format(selected.asset_resilience_rate)}%`}
+          value={selected.asset_resilience_rate}
+          format={percentFlowFormat}
+          suffix="%"
           note={`Rank #${resilienceRank} of ${totalProvinces}, ages 18 to 64`}
         />
       </div>
@@ -377,40 +396,37 @@ export default function StatsDashboard() {
   );
 }
 
-function StatCard({ label, value, note }: { label: string; value: string; note: string }) {
+function StatCard({
+  label,
+  value,
+  note,
+  format,
+  suffix,
+}: {
+  label: string;
+  value: number;
+  note: string;
+  format: Intl.NumberFormatOptions;
+  suffix?: string;
+}) {
   return (
     <article className="stat-card">
       <span className="stat-label">{label}</span>
-      <RollingStatValue value={value} />
+      <strong className="stat-value">
+        <NumberFlow
+          className="stat-number-flow"
+          value={value}
+          locales="en-CA"
+          format={format}
+          suffix={suffix}
+          isolate
+          spinTiming={{ duration: 650, easing: 'cubic-bezier(0.16, 1, 0.3, 1)' }}
+          transformTiming={{ duration: 450, easing: 'cubic-bezier(0.16, 1, 0.3, 1)' }}
+          opacityTiming={{ duration: 120, easing: 'ease-out' }}
+        />
+      </strong>
       <span className="stat-note">{note}</span>
     </article>
-  );
-}
-
-function RollingStatValue({ value }: { value: string }) {
-  const [transition, setTransition] = useState({ from: value, to: value, id: 0 });
-
-  useEffect(() => {
-    setTransition((current) => {
-      if (current.to === value) {
-        return current;
-      }
-
-      return { from: current.to, to: value, id: current.id + 1 };
-    });
-  }, [value]);
-
-  return (
-    <strong className="stat-value" aria-label={value} aria-live="polite">
-      <span
-        className={transition.id === 0 ? 'stat-value-reel is-static' : 'stat-value-reel'}
-        key={transition.id}
-        aria-hidden="true"
-      >
-        {transition.id > 0 ? <span className="stat-value-number is-old">{transition.from}</span> : null}
-        <span className="stat-value-number is-new">{transition.to}</span>
-      </span>
-    </strong>
   );
 }
 
@@ -441,6 +457,11 @@ function RankedBarList({
       {rankedProvinces.map((province, index) => {
         const value = getValue(province);
         const isActive = province.province === activeProvince;
+        const barScale = Math.max(value / maxValue, 0.02);
+        const barStyle = {
+          '--bar-scale': barScale,
+          '--bar-delay': `${index * 24}ms`,
+        } as CSSProperties;
 
         return (
           <button
@@ -455,7 +476,7 @@ function RankedBarList({
               {province.province}
             </span>
             <span className="bar-meter" aria-hidden="true">
-              <span style={{ width: `${Math.max((value / maxValue) * 100, 2)}%` }}></span>
+              <span key={`${province.province}-${value}`} style={barStyle}></span>
             </span>
             <span className="bar-value">{formatter(value)}</span>
           </button>

@@ -765,35 +765,17 @@
   }
 
   .stat-value {
-    @apply block overflow-hidden text-3xl font-black leading-none text-neutral-950;
+    @apply block text-3xl font-black leading-none text-neutral-950;
     font-variant-numeric: tabular-nums;
-    height: 1em;
+    min-height: 1em;
   }
 
-  .stat-value-reel {
-    position: relative;
-    display: block;
-    height: 1em;
-  }
-
-  .stat-value-number {
-    position: absolute;
-    inset: 0 auto auto 0;
-    display: block;
-    white-space: nowrap;
-    will-change: transform, opacity;
-  }
-
-  .stat-value-number.is-old {
-    animation: counter-roll-out 360ms cubic-bezier(0.55, 0, 0.7, 0.25) both;
-  }
-
-  .stat-value-number.is-new {
-    animation: counter-roll-in 420ms cubic-bezier(0.2, 0.78, 0.25, 1) both;
-  }
-
-  .stat-value-reel.is-static .stat-value-number.is-new {
-    animation: none;
+  .stat-number-flow {
+    display: inline-block;
+    line-height: 0.9;
+    font-variant-numeric: tabular-nums;
+    --number-flow-mask-height: 0.12em;
+    --number-flow-mask-width: 0.25em;
   }
 
   .stats-charts-grid {
@@ -908,10 +890,13 @@
   }
 
   .bar-meter span {
-    @apply block h-full;
+    @apply block h-full w-full;
     border-radius: inherit;
     background: var(--accent);
-    transition: width 260ms ease;
+    transform: scaleX(var(--bar-scale));
+    transform-origin: 0% 50%;
+    animation: bar-fill-from-origin 520ms cubic-bezier(0.16, 1, 0.3, 1) var(--bar-delay) both;
+    will-change: transform;
   }
 
   .bar-value {
@@ -1027,37 +1012,20 @@
     box-shadow: 0 18px 40px rgba(70, 92, 118, 0.08);
   }
 
-  @keyframes counter-roll-out {
+  @keyframes bar-fill-from-origin {
     from {
-      opacity: 1;
-      transform: translateY(0);
+      transform: scaleX(0);
     }
 
     to {
-      opacity: 0;
-      transform: translateY(-105%);
-    }
-  }
-
-  @keyframes counter-roll-in {
-    from {
-      opacity: 0;
-      transform: translateY(105%);
-    }
-
-    to {
-      opacity: 1;
-      transform: translateY(0);
+      transform: scaleX(var(--bar-scale));
     }
   }
 
   @media (prefers-reduced-motion: reduce) {
     .stat-card:hover,
-    .stat-value-number.is-old,
-    .stat-value-number.is-new,
     .bar-row,
     .bar-row:hover,
-    .bar-meter span,
     .filter-pill {
       animation: none;
       transition: none;
@@ -1065,8 +1033,9 @@
       opacity: 1;
     }
 
-    .stat-value-number.is-old {
-      display: none;
+    .bar-meter span {
+      animation: none;
+      transform: scaleX(var(--bar-scale));
     }
   }
 }

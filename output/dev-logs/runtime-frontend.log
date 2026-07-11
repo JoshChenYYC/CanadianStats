@@ -1,0 +1,17 @@
+
+> canadian-stats-frontend@1.0.0 dev
+> next dev
+
+  ▲ Next.js 14.2.35
+  - Local:        http://localhost:3000
+  - Environments: .env.local
+
+ ✓ Starting...
+ ✓ Ready in 1316ms
+ ○ Compiling / ...
+ ✓ Compiled / in 1867ms (532 modules)
+ GET / 200 in 1014ms
+ GET / 200 in 23ms
+ GET / 200 in 37ms
+ ○ Compiling /calculator ...
+ ✓ Compiled /calculator in 1084ms (539 modules)
