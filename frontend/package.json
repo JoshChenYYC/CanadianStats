@@ -1,6 +1,6 @@
 {
-  "name": "fullstack-frontend",
-  "version": "0.1.0",
+  "name": "canadian-stats-frontend",
+  "version": "1.0.0",
   "private": true,
   "scripts": {
     "dev": "next dev",
@@ -9,8 +9,6 @@
     "lint": "next lint"
   },
   "dependencies": {
-    "@supabase/auth-helpers-nextjs": "^0.8.0",
-    "@supabase/supabase-js": "^2.39.3",
     "next": "^14.2.35",
     "react": "^18.2.0",
     "react-dom": "^18.2.0"

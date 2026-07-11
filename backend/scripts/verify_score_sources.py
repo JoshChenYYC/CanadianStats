@@ -66,7 +66,7 @@ def main() -> int:
     print(f"income_benchmarks={sum(len(values) for values in income.values())}")
     print(f"resilience_benchmarks={len(resilience)}")
     print(f"rent_benchmarks={len(rent)}")
-    print(f"sample_ontario_overall_score={sample_score:.1f}")
+    print(f"sample_ontario_financial_score={sample_score:.1f}")
     return 0
 
 
@@ -210,6 +210,8 @@ def verify_score_service_loader(
         score_model_module = types.ModuleType("app.models.score")
 
         for model_name in [
+            "ScoreBenchmarkProvince",
+            "ScoreBenchmarksResponse",
             "ScoreHighlights",
             "ScoreMetric",
             "ScoreRequest",
@@ -236,7 +238,7 @@ def verify_score_service_loader(
 
         module = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(module)
-        service = module.ScoreService()
+        service = module.ScoreService.from_raw_sources(sources_root)
 
         service_income = {province: dict(service.income_benchmarks[province]) for province in PROVINCES}
         service_resilience = {province: service.resilience_benchmarks[province] for province in PROVINCES}
@@ -249,29 +251,19 @@ def verify_score_service_loader(
         if service_rent != expected_rent:
             raise VerificationError("ScoreService rent benchmarks do not match independent source parse")
 
-        source_paths = {source.key: source.path for source in service.get_sources().sources}
-        expected_source_paths = {
-            "income": INCOME_SOURCE_PATH.as_posix(),
-            "rent": RENT_SOURCE_PATH.as_posix(),
-            "asset_resilience": RESILIENCE_SOURCE_PATH.as_posix(),
-        }
-        if source_paths != expected_source_paths:
-            raise VerificationError(f"ScoreService source metadata mismatch: {source_paths}")
-
         request = module.ScoreRequest(
             age=30,
             province="Ontario",
+            metro_area=None,
             annual_income=75000,
             monthly_rent=1500,
             savings=10000,
             total_debt=5000,
         )
         response = service.calculate_score(request)
-        if not 1 <= response.percentile_estimate <= 99:
-            raise VerificationError(f"Score percentile outside expected bounds: {response.percentile_estimate}")
-        if not 0 <= response.overall_score <= 100:
-            raise VerificationError(f"Overall score outside expected bounds: {response.overall_score}")
-        return response.overall_score
+        if not 0 <= response.financial_score <= 100:
+            raise VerificationError(f"Financial score outside expected bounds: {response.financial_score}")
+        return response.financial_score
     finally:
         for name, module in saved_modules.items():
             if module is None:

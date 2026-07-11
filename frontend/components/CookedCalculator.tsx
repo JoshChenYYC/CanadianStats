@@ -18,11 +18,9 @@ type Province =
 type ProvinceSelection = Province | '';
 
 type ScoreResponse = {
-  percentile_estimate: number;
+  financial_score: number;
   cooked_tier: string;
   roast_line: string;
-  overall_score: number;
-  confidence: string;
   metrics: Array<{
     label: string;
     score: number;
@@ -102,9 +100,8 @@ const FIELD_HELP: Record<TooltipField, string> = {
 };
 
 const RESULT_HELP = {
-  percentile: 'This estimates where your inputs land relative to the current benchmark model. It is a directional score, not a formal financial assessment.',
+  score: 'This is a directional 0–100 model score built from income, rent pressure, savings runway, and debt. It is not a population percentile or financial advice.',
   tier: 'The tier is a simplified label built from the overall score. It is meant to be readable, not clinical.',
-  confidence: 'Confidence reflects how well your inputs fit the available benchmark ranges and assumptions. It is not a statistical confidence interval.',
   metricPercentile: 'This is a real income percentile estimate interpolated from Statistics Canada Census Income Explorer cutpoints for the stated comparison group.',
   metricScore: 'This is a model score built from the benchmark inputs. It is useful for comparison inside the calculator, but it is not an official percentile.',
 };
@@ -286,15 +283,15 @@ export default function CookedCalculator() {
           <div className="receipt-top">
             <div className="score-summary">
               <p className="eyebrow">Result</p>
-              <p className="score-number">{result ? result.percentile_estimate : '--'}</p>
+              <p className="score-number">{result ? result.financial_score : '--'}</p>
               <p className="score-caption">
-                estimated percentile
-                <InfoTip label="About estimated percentile">{RESULT_HELP.percentile}</InfoTip>
+                financial score / 100
+                <InfoTip label="About financial score">{RESULT_HELP.score}</InfoTip>
               </p>
             </div>
             <div className="tier-block">
               <span>{result ? result.cooked_tier : 'Ready'}</span>
-              <small>{result ? `${result.confidence} confidence` : 'No score yet'}</small>
+              <small>{result ? 'Directional model' : 'No score yet'}</small>
             </div>
           </div>
 
@@ -364,7 +361,7 @@ export default function CookedCalculator() {
           <p className="eyebrow">Benchmarks</p>
           <h2>Want the full stats?</h2>
           <p className="section-copy">
-            The score uses Census income percentile cutpoints, 2024 income medians, 2025 CMHC rent benchmarks, and 2023 asset resilience context.
+            The score uses Census income percentile cutpoints, 2024 income medians, and 2025 CMHC rent benchmarks. The 2023 asset resilience measure is dashboard context only.
           </p>
         </div>
         <Link href="/" className="btn btn-secondary">

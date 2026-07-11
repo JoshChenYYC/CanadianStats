@@ -140,7 +140,6 @@ export default function StatsDashboard() {
   const selectedRentShare = getRentShare(selectedIncome, selectedRent);
   const provinceRentShare = getRentShare(selectedIncome, selectedProvinceRent);
   const metroOptions = Object.keys(selected.metro_rent_medians ?? {});
-  const selectionKey = `${selectedProvince}-${selectedAgeBand}-${selectedRentArea}`;
   const selectedAgeLabel = formatAgeBand(selectedAgeBand);
   const rentAreaLabel = selectedRentArea ? formatAreaName(selectedRentArea) : 'Province-wide benchmark';
 
@@ -223,7 +222,7 @@ export default function StatsDashboard() {
         </div>
       </div>
 
-      <div className="stats-grid" key={selectionKey}>
+      <div className="stats-grid">
         <StatCard
           label={`${selectedAgeLabel} median income`}
           value={currency.format(selectedIncome)}
@@ -382,9 +381,36 @@ function StatCard({ label, value, note }: { label: string; value: string; note: 
   return (
     <article className="stat-card">
       <span className="stat-label">{label}</span>
-      <strong className="stat-value">{value}</strong>
+      <RollingStatValue value={value} />
       <span className="stat-note">{note}</span>
     </article>
+  );
+}
+
+function RollingStatValue({ value }: { value: string }) {
+  const [transition, setTransition] = useState({ from: value, to: value, id: 0 });
+
+  useEffect(() => {
+    setTransition((current) => {
+      if (current.to === value) {
+        return current;
+      }
+
+      return { from: current.to, to: value, id: current.id + 1 };
+    });
+  }, [value]);
+
+  return (
+    <strong className="stat-value" aria-label={value} aria-live="polite">
+      <span
+        className={transition.id === 0 ? 'stat-value-reel is-static' : 'stat-value-reel'}
+        key={transition.id}
+        aria-hidden="true"
+      >
+        {transition.id > 0 ? <span className="stat-value-number is-old">{transition.from}</span> : null}
+        <span className="stat-value-number is-new">{transition.to}</span>
+      </span>
+    </strong>
   );
 }
 

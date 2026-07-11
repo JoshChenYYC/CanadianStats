@@ -52,11 +52,9 @@ class ScoreHighlights(BaseModel):
 
 
 class ScoreResponse(BaseModel):
-    percentile_estimate: int
+    financial_score: float = Field(ge=0, le=100, allow_inf_nan=False)
     cooked_tier: str
     roast_line: str
-    overall_score: float
-    confidence: str
     metrics: List[ScoreMetric]
     highlights: ScoreHighlights
     notes: List[str]
@@ -70,10 +68,12 @@ class ScoreSource(BaseModel):
     role: str
     path: str
     confidence: Literal["High", "Medium", "Low"]
+    official_url: str
+    sha256: str
 
 
 class ScoreSourcesResponse(BaseModel):
-    sources_root: str
+    schema_version: int
     sources: List[ScoreSource]
 
 

@@ -62,13 +62,9 @@ Thumbs.db
 *.sqlite3
 *.db
 
-# Qdrant data directory
-qdrant_data/
-
-# Supabase
-.supabase
-supabase/.branches
-supabase/.temp
+# Browser verification artifacts
+.playwright-cli/
+**/.playwright-cli/
 
 # Large local benchmark datasets
 # These exceed GitHub's 100 MB per-file limit. Keep their metadata CSVs tracked.

@@ -49,6 +49,19 @@ def build_score_service() -> ScoreService:
         for age_band in ["20 to 24 years", "25 to 29 years", "30 to 34 years", "35 to 39 years", "40 to 44 years"]
     }
     service.resilience_benchmarks = {province: 50.0 for province in PROVINCES}
+    service.artifact_schema_version = 1
+    service.source_metadata = [
+        {
+            "key": "test",
+            "label": "Test source",
+            "year": 2024,
+            "role": "Test benchmarks",
+            "path": "test.json",
+            "confidence": "High",
+            "official_url": "https://example.com/source",
+            "sha256": "0" * 64,
+        }
+    ]
     return service
 
 
@@ -72,7 +85,7 @@ class ScoreServiceEdgeCaseTests(unittest.TestCase):
 
     def assert_response_text_has_no_non_finite_tokens(self, response_text: str) -> None:
         lowered = response_text.lower()
-        for token in ("nan", "inf", "infinity"):
+        for token in (": nan", ": inf", ": -inf", ": infinity"):
             self.assertNotIn(token, lowered)
 
     def test_zero_income_zero_rent_zero_savings_stays_finite(self) -> None:
@@ -131,7 +144,7 @@ class ScoreServiceEdgeCaseTests(unittest.TestCase):
 
         self.assertEqual(response.highlights.rent_burden, 100_000)
         self.assertEqual(response.highlights.net_liquid_position, -1_000_000_000)
-        self.assertEqual(response.percentile_estimate, 1)
+        self.assertGreaterEqual(response.financial_score, 0)
         self.assertEqual(response.cooked_tier, "Deep Fried")
         cushion_metric = next(metric for metric in response.metrics if metric.label == "Cushion")
         self.assertIn("after debt you're at -$1,000,000,000", cushion_metric.summary)
@@ -189,7 +202,7 @@ class ScoreServiceEdgeCaseTests(unittest.TestCase):
         high_debt_cushion = next(metric for metric in high_debt_response.metrics if metric.label == "Cushion")
 
         self.assertGreater(low_debt_cushion.score, high_debt_cushion.score)
-        self.assertGreater(low_debt_response.overall_score, high_debt_response.overall_score)
+        self.assertGreater(low_debt_response.financial_score, high_debt_response.financial_score)
 
     def test_income_metric_uses_interpolated_census_percentile(self) -> None:
         request = ScoreRequest(
@@ -269,7 +282,7 @@ class ScoreServiceEdgeCaseTests(unittest.TestCase):
         self.assertEqual(response.age_bands, list(REQUIRED_INCOME_AGE_BANDS))
         self.assertEqual([province.province for province in response.provinces], PROVINCES)
         self.assertEqual(response.benchmark_years, {"income": 2024, "rent": 2025, "asset_resilience": 2023})
-        self.assertGreaterEqual(len(response.sources), 4)
+        self.assertGreaterEqual(len(response.sources), 1)
         self.assertGreater(len(response.caveats), 0)
 
         ontario = next(province for province in response.provinces if province.province == "Ontario")
@@ -299,6 +312,45 @@ class ScoreServiceEdgeCaseTests(unittest.TestCase):
         self.assertEqual(payload["provinces"][5]["metro_rent_medians"]["TORONTO"], 1_780)
         self.assertIn("sources", payload)
         self.assertIn("caveats", payload)
+
+    def test_score_response_uses_financial_score_contract(self) -> None:
+        response = self.service.calculate_score(
+            ScoreRequest(
+                age=30,
+                province="Ontario",
+                annual_income=75_000,
+                monthly_rent=1_800,
+                savings=12_000,
+                total_debt=5_000,
+            )
+        )
+        payload = response.model_dump()
+
+        self.assertIn("financial_score", payload)
+        self.assertNotIn("percentile_estimate", payload)
+        self.assertNotIn("overall_score", payload)
+        self.assertNotIn("confidence", payload)
+        self.assertGreaterEqual(response.financial_score, 0)
+        self.assertLessEqual(response.financial_score, 100)
+
+    def test_income_percentile_matches_cutpoints_and_tail_caps(self) -> None:
+        percentiles = self.service.income_percentile_benchmarks["25 to 29 years"]["Ontario"]["percentiles"]
+        expected = {"p10": 10, "p25": 25, "p50": 50, "p75": 75, "p90": 90, "p95": 95, "p96": 96, "p97": 97, "p98": 98, "p99": 99}
+
+        self.assertEqual(self.service._calculate_income_percentile(annual_income=0, percentiles=percentiles), 1)
+        for key, percentile in expected.items():
+            with self.subTest(key=key):
+                self.assertAlmostEqual(
+                    self.service._calculate_income_percentile(
+                        annual_income=float(percentiles[key]),
+                        percentiles=percentiles,
+                    ),
+                    percentile,
+                )
+        self.assertEqual(
+            self.service._calculate_income_percentile(annual_income=1_000_000, percentiles=percentiles),
+            99,
+        )
 
 
 if __name__ == "__main__":

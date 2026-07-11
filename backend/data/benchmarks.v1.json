@@ -1,0 +1,1187 @@
+{
+  "asset_resilience": {
+    "Alberta": 73.4,
+    "British Columbia": 76.1,
+    "Manitoba": 70.6,
+    "New Brunswick": 57.3,
+    "Newfoundland and Labrador": 61.5,
+    "Nova Scotia": 64.3,
+    "Ontario": 70.8,
+    "Prince Edward Island": 57.6,
+    "Quebec": 70.5,
+    "Saskatchewan": 67.0
+  },
+  "benchmark_years": {
+    "asset_resilience": 2023,
+    "income_chart": 2024,
+    "income_percentile": 2020,
+    "rent": 2025
+  },
+  "income_medians": {
+    "Alberta": {
+      "15 to 24 years": 14600.0,
+      "25 to 34 years": 49000.0,
+      "35 to 44 years": 62800.0
+    },
+    "British Columbia": {
+      "15 to 24 years": 14600.0,
+      "25 to 34 years": 50200.0,
+      "35 to 44 years": 63600.0
+    },
+    "Manitoba": {
+      "15 to 24 years": 15200.0,
+      "25 to 34 years": 44500.0,
+      "35 to 44 years": 55900.0
+    },
+    "New Brunswick": {
+      "15 to 24 years": 14300.0,
+      "25 to 34 years": 46100.0,
+      "35 to 44 years": 57000.0
+    },
+    "Newfoundland and Labrador": {
+      "15 to 24 years": 11600.0,
+      "25 to 34 years": 42400.0,
+      "35 to 44 years": 60700.0
+    },
+    "Nova Scotia": {
+      "15 to 24 years": 14100.0,
+      "25 to 34 years": 45300.0,
+      "35 to 44 years": 59700.0
+    },
+    "Ontario": {
+      "15 to 24 years": 13000.0,
+      "25 to 34 years": 49800.0,
+      "35 to 44 years": 64700.0
+    },
+    "Prince Edward Island": {
+      "15 to 24 years": 13400.0,
+      "25 to 34 years": 47000.0,
+      "35 to 44 years": 50400.0
+    },
+    "Quebec": {
+      "15 to 24 years": 12300.0,
+      "25 to 34 years": 50400.0,
+      "35 to 44 years": 61500.0
+    },
+    "Saskatchewan": {
+      "15 to 24 years": 13000.0,
+      "25 to 34 years": 46300.0,
+      "35 to 44 years": 60000.0
+    }
+  },
+  "income_percentiles": {
+    "20 to 24 years": {
+      "Alberta": {
+        "average": 22700.0,
+        "geography": "Alberta",
+        "median": 16600.0,
+        "percentiles": {
+          "p10": 2840.0,
+          "p25": 7500.0,
+          "p50": 16600.0,
+          "p75": 32000.0,
+          "p90": 49600.0,
+          "p95": 63200.0,
+          "p96": 67500.0,
+          "p97": 73000.0,
+          "p98": 81000.0,
+          "p99": 95000.0
+        }
+      },
+      "British Columbia": {
+        "average": 21140.0,
+        "geography": "British Columbia",
+        "median": 15900.0,
+        "percentiles": {
+          "p10": 2640.0,
+          "p25": 7100.0,
+          "p50": 15900.0,
+          "p75": 30000.0,
+          "p90": 46000.0,
+          "p95": 57600.0,
+          "p96": 61600.0,
+          "p97": 67000.0,
+          "p98": 74500.0,
+          "p99": 88000.0
+        }
+      },
+      "Manitoba": {
+        "average": 20240.0,
+        "geography": "Manitoba",
+        "median": 16000.0,
+        "percentiles": {
+          "p10": 3040.0,
+          "p25": 7600.0,
+          "p50": 16000.0,
+          "p75": 28400.0,
+          "p90": 41600.0,
+          "p95": 51200.0,
+          "p96": 54800.0,
+          "p97": 59200.0,
+          "p98": 65500.0,
+          "p99": 77000.0
+        }
+      },
+      "New Brunswick": {
+        "average": 20640.0,
+        "geography": "New Brunswick",
+        "median": 15700.0,
+        "percentiles": {
+          "p10": 3440.0,
+          "p25": 7750.0,
+          "p50": 15700.0,
+          "p75": 29200.0,
+          "p90": 44000.0,
+          "p95": 54000.0,
+          "p96": 56800.0,
+          "p97": 60400.0,
+          "p98": 66000.0,
+          "p99": 75500.0
+        }
+      },
+      "Newfoundland and Labrador": {
+        "average": 18460.0,
+        "geography": "Newfoundland and Labrador",
+        "median": 12800.0,
+        "percentiles": {
+          "p10": 2360.0,
+          "p25": 5760.0,
+          "p50": 12800.0,
+          "p75": 25000.0,
+          "p90": 42000.0,
+          "p95": 55200.0,
+          "p96": 59600.0,
+          "p97": 66500.0,
+          "p98": 76000.0,
+          "p99": 90000.0
+        }
+      },
+      "Nova Scotia": {
+        "average": 19020.0,
+        "geography": "Nova Scotia",
+        "median": 14300.0,
+        "percentiles": {
+          "p10": 2640.0,
+          "p25": 6650.0,
+          "p50": 14300.0,
+          "p75": 26600.0,
+          "p90": 42000.0,
+          "p95": 53200.0,
+          "p96": 56400.0,
+          "p97": 61600.0,
+          "p98": 67500.0,
+          "p99": 80000.0
+        }
+      },
+      "Ontario": {
+        "average": 19620.0,
+        "geography": "Ontario",
+        "median": 14100.0,
+        "percentiles": {
+          "p10": 2220.0,
+          "p25": 6120.0,
+          "p50": 14100.0,
+          "p75": 27800.0,
+          "p90": 44400.0,
+          "p95": 56000.0,
+          "p96": 60000.0,
+          "p97": 64500.0,
+          "p98": 71000.0,
+          "p99": 82000.0
+        }
+      },
+      "Prince Edward Island": {
+        "average": 19820.0,
+        "geography": "Prince Edward Island",
+        "median": 16200.0,
+        "percentiles": {
+          "p10": 4160.0,
+          "p25": 8900.0,
+          "p50": 16200.0,
+          "p75": 28200.0,
+          "p90": 39600.0,
+          "p95": 47200.0,
+          "p96": 49600.0,
+          "p97": 52800.0,
+          "p98": 56800.0,
+          "p99": 65000.0
+        }
+      },
+      "Quebec": {
+        "average": 19700.0,
+        "geography": "Quebec",
+        "median": 15400.0,
+        "percentiles": {
+          "p10": 3160.0,
+          "p25": 7650.0,
+          "p50": 15400.0,
+          "p75": 27600.0,
+          "p90": 42400.0,
+          "p95": 52400.0,
+          "p96": 55600.0,
+          "p97": 59600.0,
+          "p98": 65500.0,
+          "p99": 75500.0
+        }
+      },
+      "Saskatchewan": {
+        "average": 22480.0,
+        "geography": "Saskatchewan",
+        "median": 16600.0,
+        "percentiles": {
+          "p10": 2920.0,
+          "p25": 7550.0,
+          "p50": 16600.0,
+          "p75": 32000.0,
+          "p90": 49600.0,
+          "p95": 62400.0,
+          "p96": 66500.0,
+          "p97": 71500.0,
+          "p98": 78500.0,
+          "p99": 89000.0
+        }
+      }
+    },
+    "25 to 29 years": {
+      "Alberta": {
+        "average": 43960.0,
+        "geography": "Alberta",
+        "median": 38400.0,
+        "percentiles": {
+          "p10": 6080.0,
+          "p25": 17200.0,
+          "p50": 38400.0,
+          "p75": 63200.0,
+          "p90": 86000.0,
+          "p95": 103000.0,
+          "p96": 109000.0,
+          "p97": 117000.0,
+          "p98": 130000.0,
+          "p99": 157000.0
+        }
+      },
+      "British Columbia": {
+        "average": 40720.0,
+        "geography": "British Columbia",
+        "median": 36000.0,
+        "percentiles": {
+          "p10": 5840.0,
+          "p25": 16000.0,
+          "p50": 36000.0,
+          "p75": 57600.0,
+          "p90": 79500.0,
+          "p95": 96000.0,
+          "p96": 101000.0,
+          "p97": 108000.0,
+          "p98": 118000.0,
+          "p99": 141000.0
+        }
+      },
+      "Manitoba": {
+        "average": 36480.0,
+        "geography": "Manitoba",
+        "median": 32400.0,
+        "percentiles": {
+          "p10": 5320.0,
+          "p25": 14800.0,
+          "p50": 32400.0,
+          "p75": 51600.0,
+          "p90": 72000.0,
+          "p95": 86000.0,
+          "p96": 90000.0,
+          "p97": 96000.0,
+          "p98": 103000.0,
+          "p99": 118000.0
+        }
+      },
+      "New Brunswick": {
+        "average": 35960.0,
+        "geography": "New Brunswick",
+        "median": 32400.0,
+        "percentiles": {
+          "p10": 6120.0,
+          "p25": 15900.0,
+          "p50": 32400.0,
+          "p75": 51200.0,
+          "p90": 68000.0,
+          "p95": 80000.0,
+          "p96": 84000.0,
+          "p97": 88000.0,
+          "p98": 96000.0,
+          "p99": 109000.0
+        }
+      },
+      "Newfoundland and Labrador": {
+        "average": 38440.0,
+        "geography": "Newfoundland and Labrador",
+        "median": 30400.0,
+        "percentiles": {
+          "p10": 4680.0,
+          "p25": 13100.0,
+          "p50": 30400.0,
+          "p75": 55600.0,
+          "p90": 80000.0,
+          "p95": 98000.0,
+          "p96": 103000.0,
+          "p97": 111000.0,
+          "p98": 124000.0,
+          "p99": 141000.0
+        }
+      },
+      "Nova Scotia": {
+        "average": 35240.0,
+        "geography": "Nova Scotia",
+        "median": 30400.0,
+        "percentiles": {
+          "p10": 5200.0,
+          "p25": 13800.0,
+          "p50": 30400.0,
+          "p75": 51200.0,
+          "p90": 71500.0,
+          "p95": 84000.0,
+          "p96": 88000.0,
+          "p97": 92000.0,
+          "p98": 97000.0,
+          "p99": 107000.0
+        }
+      },
+      "Ontario": {
+        "average": 40840.0,
+        "geography": "Ontario",
+        "median": 36000.0,
+        "percentiles": {
+          "p10": 5680.0,
+          "p25": 15500.0,
+          "p50": 36000.0,
+          "p75": 58400.0,
+          "p90": 80000.0,
+          "p95": 94000.0,
+          "p96": 99000.0,
+          "p97": 106000.0,
+          "p98": 116000.0,
+          "p99": 136000.0
+        }
+      },
+      "Prince Edward Island": {
+        "average": 32360.0,
+        "geography": "Prince Edward Island",
+        "median": 30600.0,
+        "percentiles": {
+          "p10": 6120.0,
+          "p25": 15000.0,
+          "p50": 30600.0,
+          "p75": 48000.0,
+          "p90": 64000.0,
+          "p95": 74000.0,
+          "p96": 77500.0,
+          "p97": 81000.0,
+          "p98": 86000.0,
+          "p99": 99000.0
+        }
+      },
+      "Quebec": {
+        "average": 37400.0,
+        "geography": "Quebec",
+        "median": 34000.0,
+        "percentiles": {
+          "p10": 6040.0,
+          "p25": 16200.0,
+          "p50": 34000.0,
+          "p75": 53200.0,
+          "p90": 71000.0,
+          "p95": 84000.0,
+          "p96": 88000.0,
+          "p97": 93000.0,
+          "p98": 102000.0,
+          "p99": 117000.0
+        }
+      },
+      "Saskatchewan": {
+        "average": 42480.0,
+        "geography": "Saskatchewan",
+        "median": 37200.0,
+        "percentiles": {
+          "p10": 5680.0,
+          "p25": 16800.0,
+          "p50": 37200.0,
+          "p75": 61600.0,
+          "p90": 83000.0,
+          "p95": 98000.0,
+          "p96": 103000.0,
+          "p97": 109000.0,
+          "p98": 119000.0,
+          "p99": 138000.0
+        }
+      }
+    },
+    "30 to 34 years": {
+      "Alberta": {
+        "average": 58000.0,
+        "geography": "Alberta",
+        "median": 51200.0,
+        "percentiles": {
+          "p10": 7900.0,
+          "p25": 24000.0,
+          "p50": 51200.0,
+          "p75": 81000.0,
+          "p90": 111000.0,
+          "p95": 137000.0,
+          "p96": 147000.0,
+          "p97": 160000.0,
+          "p98": 180000.0,
+          "p99": 210000.0
+        }
+      },
+      "British Columbia": {
+        "average": 53250.0,
+        "geography": "British Columbia",
+        "median": 47200.0,
+        "percentiles": {
+          "p10": 7500.0,
+          "p25": 22200.0,
+          "p50": 47200.0,
+          "p75": 73500.0,
+          "p90": 101000.0,
+          "p95": 122000.0,
+          "p96": 129000.0,
+          "p97": 140000.0,
+          "p98": 156000.0,
+          "p99": 190000.0
+        }
+      },
+      "Manitoba": {
+        "average": 46800.0,
+        "geography": "Manitoba",
+        "median": 42400.0,
+        "percentiles": {
+          "p10": 7000.0,
+          "p25": 21200.0,
+          "p50": 42400.0,
+          "p75": 66500.0,
+          "p90": 89000.0,
+          "p95": 105000.0,
+          "p96": 110000.0,
+          "p97": 117000.0,
+          "p98": 127000.0,
+          "p99": 149000.0
+        }
+      },
+      "New Brunswick": {
+        "average": 44200.0,
+        "geography": "New Brunswick",
+        "median": 39600.0,
+        "percentiles": {
+          "p10": 7900.0,
+          "p25": 20400.0,
+          "p50": 39600.0,
+          "p75": 62000.0,
+          "p90": 83000.0,
+          "p95": 98000.0,
+          "p96": 104000.0,
+          "p97": 111000.0,
+          "p98": 122000.0,
+          "p99": 142000.0
+        }
+      },
+      "Newfoundland and Labrador": {
+        "average": 49920.0,
+        "geography": "Newfoundland and Labrador",
+        "median": 42400.0,
+        "percentiles": {
+          "p10": 6900.0,
+          "p25": 19200.0,
+          "p50": 42400.0,
+          "p75": 71500.0,
+          "p90": 101000.0,
+          "p95": 123000.0,
+          "p96": 130000.0,
+          "p97": 138000.0,
+          "p98": 151000.0,
+          "p99": 172000.0
+        }
+      },
+      "Nova Scotia": {
+        "average": 45600.0,
+        "geography": "Nova Scotia",
+        "median": 41200.0,
+        "percentiles": {
+          "p10": 6950.0,
+          "p25": 19600.0,
+          "p50": 41200.0,
+          "p75": 65000.0,
+          "p90": 87000.0,
+          "p95": 99000.0,
+          "p96": 104000.0,
+          "p97": 110000.0,
+          "p98": 119000.0,
+          "p99": 138000.0
+        }
+      },
+      "Ontario": {
+        "average": 54650.0,
+        "geography": "Ontario",
+        "median": 48400.0,
+        "percentiles": {
+          "p10": 7550.0,
+          "p25": 22800.0,
+          "p50": 48400.0,
+          "p75": 75500.0,
+          "p90": 102000.0,
+          "p95": 123000.0,
+          "p96": 131000.0,
+          "p97": 142000.0,
+          "p98": 159000.0,
+          "p99": 198000.0
+        }
+      },
+      "Prince Edward Island": {
+        "average": 41440.0,
+        "geography": "Prince Edward Island",
+        "median": 37600.0,
+        "percentiles": {
+          "p10": 7500.0,
+          "p25": 19400.0,
+          "p50": 37600.0,
+          "p75": 57600.0,
+          "p90": 78000.0,
+          "p95": 91000.0,
+          "p96": 95000.0,
+          "p97": 101000.0,
+          "p98": 111000.0,
+          "p99": 132000.0
+        }
+      },
+      "Quebec": {
+        "average": 47880.0,
+        "geography": "Quebec",
+        "median": 43600.0,
+        "percentiles": {
+          "p10": 8400.0,
+          "p25": 22800.0,
+          "p50": 43600.0,
+          "p75": 65000.0,
+          "p90": 88000.0,
+          "p95": 105000.0,
+          "p96": 111000.0,
+          "p97": 118000.0,
+          "p98": 130000.0,
+          "p99": 155000.0
+        }
+      },
+      "Saskatchewan": {
+        "average": 52700.0,
+        "geography": "Saskatchewan",
+        "median": 47600.0,
+        "percentiles": {
+          "p10": 6850.0,
+          "p25": 22600.0,
+          "p50": 47600.0,
+          "p75": 75000.0,
+          "p90": 101000.0,
+          "p95": 120000.0,
+          "p96": 127000.0,
+          "p97": 135000.0,
+          "p98": 147000.0,
+          "p99": 170000.0
+        }
+      }
+    },
+    "35 to 39 years": {
+      "Alberta": {
+        "average": 67500.0,
+        "geography": "Alberta",
+        "median": 57600.0,
+        "percentiles": {
+          "p10": 9100.0,
+          "p25": 28000.0,
+          "p50": 57600.0,
+          "p75": 92000.0,
+          "p90": 130000.0,
+          "p95": 166000.0,
+          "p96": 180000.0,
+          "p97": 196000.0,
+          "p98": 216000.0,
+          "p99": 254000.0
+        }
+      },
+      "British Columbia": {
+        "average": 62300.0,
+        "geography": "British Columbia",
+        "median": 53200.0,
+        "percentiles": {
+          "p10": 8400.0,
+          "p25": 26000.0,
+          "p50": 53200.0,
+          "p75": 84000.0,
+          "p90": 116000.0,
+          "p95": 144000.0,
+          "p96": 154000.0,
+          "p97": 168000.0,
+          "p98": 192000.0,
+          "p99": 240000.0
+        }
+      },
+      "Manitoba": {
+        "average": 53800.0,
+        "geography": "Manitoba",
+        "median": 48000.0,
+        "percentiles": {
+          "p10": 8700.0,
+          "p25": 25200.0,
+          "p50": 48000.0,
+          "p75": 74500.0,
+          "p90": 99000.0,
+          "p95": 119000.0,
+          "p96": 124000.0,
+          "p97": 134000.0,
+          "p98": 149000.0,
+          "p99": 180000.0
+        }
+      },
+      "New Brunswick": {
+        "average": 50400.0,
+        "geography": "New Brunswick",
+        "median": 45200.0,
+        "percentiles": {
+          "p10": 9700.0,
+          "p25": 24800.0,
+          "p50": 45200.0,
+          "p75": 70000.0,
+          "p90": 93000.0,
+          "p95": 110000.0,
+          "p96": 116000.0,
+          "p97": 124000.0,
+          "p98": 137000.0,
+          "p99": 164000.0
+        }
+      },
+      "Newfoundland and Labrador": {
+        "average": 58550.0,
+        "geography": "Newfoundland and Labrador",
+        "median": 49200.0,
+        "percentiles": {
+          "p10": 8800.0,
+          "p25": 24000.0,
+          "p50": 49200.0,
+          "p75": 82000.0,
+          "p90": 113000.0,
+          "p95": 140000.0,
+          "p96": 149000.0,
+          "p97": 162000.0,
+          "p98": 178000.0,
+          "p99": 212000.0
+        }
+      },
+      "Nova Scotia": {
+        "average": 52200.0,
+        "geography": "Nova Scotia",
+        "median": 47200.0,
+        "percentiles": {
+          "p10": 8400.0,
+          "p25": 23400.0,
+          "p50": 47200.0,
+          "p75": 75000.0,
+          "p90": 97000.0,
+          "p95": 113000.0,
+          "p96": 119000.0,
+          "p97": 128000.0,
+          "p98": 143000.0,
+          "p99": 170000.0
+        }
+      },
+      "Ontario": {
+        "average": 64200.0,
+        "geography": "Ontario",
+        "median": 54800.0,
+        "percentiles": {
+          "p10": 8600.0,
+          "p25": 26800.0,
+          "p50": 54800.0,
+          "p75": 87000.0,
+          "p90": 118000.0,
+          "p95": 145000.0,
+          "p96": 155000.0,
+          "p97": 170000.0,
+          "p98": 196000.0,
+          "p99": 252000.0
+        }
+      },
+      "Prince Edward Island": {
+        "average": 47160.0,
+        "geography": "Prince Edward Island",
+        "median": 44400.0,
+        "percentiles": {
+          "p10": 8900.0,
+          "p25": 23800.0,
+          "p50": 44400.0,
+          "p75": 66000.0,
+          "p90": 89000.0,
+          "p95": 104000.0,
+          "p96": 109000.0,
+          "p97": 120000.0,
+          "p98": 133000.0,
+          "p99": 164000.0
+        }
+      },
+      "Quebec": {
+        "average": 55750.0,
+        "geography": "Quebec",
+        "median": 49600.0,
+        "percentiles": {
+          "p10": 10400.0,
+          "p25": 27800.0,
+          "p50": 49600.0,
+          "p75": 75000.0,
+          "p90": 101000.0,
+          "p95": 122000.0,
+          "p96": 129000.0,
+          "p97": 138000.0,
+          "p98": 154000.0,
+          "p99": 190000.0
+        }
+      },
+      "Saskatchewan": {
+        "average": 59650.0,
+        "geography": "Saskatchewan",
+        "median": 53200.0,
+        "percentiles": {
+          "p10": 8400.0,
+          "p25": 26800.0,
+          "p50": 53200.0,
+          "p75": 84000.0,
+          "p90": 113000.0,
+          "p95": 136000.0,
+          "p96": 144000.0,
+          "p97": 154000.0,
+          "p98": 168000.0,
+          "p99": 194000.0
+        }
+      }
+    },
+    "40 to 44 years": {
+      "Alberta": {
+        "average": 74200.0,
+        "geography": "Alberta",
+        "median": 60800.0,
+        "percentiles": {
+          "p10": 10600.0,
+          "p25": 31200.0,
+          "p50": 60800.0,
+          "p75": 98000.0,
+          "p90": 140000.0,
+          "p95": 184000.0,
+          "p96": 198000.0,
+          "p97": 216000.0,
+          "p98": 242000.0,
+          "p99": 300000.0
+        }
+      },
+      "British Columbia": {
+        "average": 67100.0,
+        "geography": "British Columbia",
+        "median": 56800.0,
+        "percentiles": {
+          "p10": 9600.0,
+          "p25": 29200.0,
+          "p50": 56800.0,
+          "p75": 89000.0,
+          "p90": 125000.0,
+          "p95": 158000.0,
+          "p96": 170000.0,
+          "p97": 188000.0,
+          "p98": 216000.0,
+          "p99": 282000.0
+        }
+      },
+      "Manitoba": {
+        "average": 58950.0,
+        "geography": "Manitoba",
+        "median": 52000.0,
+        "percentiles": {
+          "p10": 11000.0,
+          "p25": 29400.0,
+          "p50": 52000.0,
+          "p75": 81000.0,
+          "p90": 107000.0,
+          "p95": 128000.0,
+          "p96": 135000.0,
+          "p97": 145000.0,
+          "p98": 162000.0,
+          "p99": 208000.0
+        }
+      },
+      "New Brunswick": {
+        "average": 55800.0,
+        "geography": "New Brunswick",
+        "median": 48800.0,
+        "percentiles": {
+          "p10": 11800.0,
+          "p25": 28400.0,
+          "p50": 48800.0,
+          "p75": 75500.0,
+          "p90": 100000.0,
+          "p95": 120000.0,
+          "p96": 127000.0,
+          "p97": 137000.0,
+          "p98": 155000.0,
+          "p99": 190000.0
+        }
+      },
+      "Newfoundland and Labrador": {
+        "average": 63800.0,
+        "geography": "Newfoundland and Labrador",
+        "median": 53200.0,
+        "percentiles": {
+          "p10": 9900.0,
+          "p25": 26400.0,
+          "p50": 53200.0,
+          "p75": 88000.0,
+          "p90": 123000.0,
+          "p95": 155000.0,
+          "p96": 168000.0,
+          "p97": 184000.0,
+          "p98": 206000.0,
+          "p99": 246000.0
+        }
+      },
+      "Nova Scotia": {
+        "average": 58050.0,
+        "geography": "Nova Scotia",
+        "median": 50800.0,
+        "percentiles": {
+          "p10": 10200.0,
+          "p25": 27200.0,
+          "p50": 50800.0,
+          "p75": 80000.0,
+          "p90": 104000.0,
+          "p95": 125000.0,
+          "p96": 133000.0,
+          "p97": 144000.0,
+          "p98": 162000.0,
+          "p99": 202000.0
+        }
+      },
+      "Ontario": {
+        "average": 71500.0,
+        "geography": "Ontario",
+        "median": 59600.0,
+        "percentiles": {
+          "p10": 10200.0,
+          "p25": 31000.0,
+          "p50": 59600.0,
+          "p75": 95000.0,
+          "p90": 128000.0,
+          "p95": 162000.0,
+          "p96": 176000.0,
+          "p97": 196000.0,
+          "p98": 228000.0,
+          "p99": 306000.0
+        }
+      },
+      "Prince Edward Island": {
+        "average": 51750.0,
+        "geography": "Prince Edward Island",
+        "median": 46400.0,
+        "percentiles": {
+          "p10": 10000.0,
+          "p25": 26000.0,
+          "p50": 46400.0,
+          "p75": 71500.0,
+          "p90": 93000.0,
+          "p95": 113000.0,
+          "p96": 121000.0,
+          "p97": 133000.0,
+          "p98": 148000.0,
+          "p99": 182000.0
+        }
+      },
+      "Quebec": {
+        "average": 62150.0,
+        "geography": "Quebec",
+        "median": 54400.0,
+        "percentiles": {
+          "p10": 12900.0,
+          "p25": 32000.0,
+          "p50": 54400.0,
+          "p75": 83000.0,
+          "p90": 111000.0,
+          "p95": 134000.0,
+          "p96": 143000.0,
+          "p97": 155000.0,
+          "p98": 174000.0,
+          "p99": 222000.0
+        }
+      },
+      "Saskatchewan": {
+        "average": 63550.0,
+        "geography": "Saskatchewan",
+        "median": 56000.0,
+        "percentiles": {
+          "p10": 10200.0,
+          "p25": 30000.0,
+          "p50": 56000.0,
+          "p75": 88000.0,
+          "p90": 120000.0,
+          "p95": 147000.0,
+          "p96": 155000.0,
+          "p97": 166000.0,
+          "p98": 184000.0,
+          "p99": 214000.0
+        }
+      }
+    }
+  },
+  "metro_rents": {
+    "Alberta": {
+      "BROOKS": 1291.0,
+      "CALGARY": 1550.0,
+      "CAMROSE": 1318.0,
+      "CANMORE": 1856.0,
+      "COLD LAKE": 1100.0,
+      "EDMONTON": 1275.0,
+      "GRANDE PRAIRIE": 1209.0,
+      "HIGH RIVER": 1125.0,
+      "LACOMBE": 1150.0,
+      "LETHBRIDGE": 1365.0,
+      "LLOYDMINSTER": 1100.0,
+      "MEDICINE HAT": 1230.0,
+      "RED DEER": 1159.0,
+      "STRATHMORE": 1200.0,
+      "SYLVAN LAKE": 1345.0,
+      "WETASKIWIN": 1000.0,
+      "WOOD BUFFALO": 1185.0
+    },
+    "British Columbia": {
+      "ABBOTSFORD - MISSION": 1300.0,
+      "CAMPBELL RIVER": 1250.0,
+      "CHILLIWACK": 1225.0,
+      "COURTENAY": 1542.0,
+      "CRANBROOK": 950.0,
+      "DAWSON CREEK": 963.0,
+      "DUNCAN": 1300.0,
+      "FORT ST. JOHN": 898.0,
+      "KAMLOOPS": 1300.0,
+      "KELOWNA": 1697.0,
+      "LADYSMITH": 844.0,
+      "NANAIMO": 1600.0,
+      "NELSON": 1100.0,
+      "PARKSVILLE": 1683.0,
+      "PENTICTON": 1150.0,
+      "PORT ALBERNI": 1003.0,
+      "POWELL RIVER": 950.0,
+      "PRINCE GEORGE": 1100.0,
+      "PRINCE RUPERT": 1200.0,
+      "QUESNEL": 852.0,
+      "SALMON ARM": 1100.0,
+      "SQUAMISH": 1300.0,
+      "TRAIL": 800.0,
+      "VANCOUVER": 1778.0,
+      "VERNON": 1163.0,
+      "VICTORIA": 1670.0,
+      "WILLIAMS LAKE": 1100.0
+    },
+    "Manitoba": {
+      "BRANDON": 770.0,
+      "PORTAGE LA PRAIRIE": 800.0,
+      "SELKIRK CY": 961.0,
+      "STEINBACH": 922.0,
+      "THOMPSON": 956.0,
+      "WINKLER": 615.0,
+      "WINNIPEG": 1210.0
+    },
+    "New Brunswick": {
+      "BATHURST": 750.0,
+      "CAMPBELLTON": 900.0,
+      "EDMUNDSTON": 675.0,
+      "FREDERICTON": 1200.0,
+      "MIRAMICHI": 700.0,
+      "MONCTON": 1150.0,
+      "OROMOCTO TV": 925.0,
+      "SAINT JOHN": 950.0
+    },
+    "Newfoundland and Labrador": {
+      "CORNER BROOK": 800.0,
+      "GANDER": 923.0,
+      "GRAND FALLS-WINDSOR": 550.0,
+      "ST. JOHN'S": 1000.0
+    },
+    "Nova Scotia": {
+      "CAPE BRETON": 840.0,
+      "HALIFAX": 1595.0,
+      "KENTVILLE": 861.0,
+      "KINGS, SUBD. A SC": 875.0,
+      "NEW GLASGOW": 700.0,
+      "TRURO": 950.0
+    },
+    "Ontario": {
+      "BARRIE": 1594.0,
+      "BELLEVILLE - QUINTE WEST": 1300.0,
+      "BRACEBRIDGE T": 998.0,
+      "BRANTFORD": 1408.0,
+      "BROCK TP": 1000.0,
+      "BROCKVILLE": 1094.0,
+      "CENTRE WELLINGTON": 1200.0,
+      "CHATHAM-KENT": 1170.0,
+      "COBOURG": 1359.0,
+      "COLLINGWOOD": 1395.0,
+      "CORNWALL": 1025.0,
+      "ELLIOT LAKE": 795.0,
+      "GREATER SUDBURY / GRAND SUDBURY": 1300.0,
+      "GUELPH": 1691.0,
+      "HALDIMAND COUNTY CY": 1174.0,
+      "HAMILTON": 1380.0,
+      "HAWKESBURY": 730.0,
+      "HUNTSVILLE T": 1495.0,
+      "INGERSOLL": 1147.0,
+      "KAWARTHA LAKES": 1400.0,
+      "KENORA": 900.0,
+      "KINGSTON": 1500.0,
+      "KITCHENER - CAMBRIDGE - WATERLOO": 1599.0,
+      "LONDON": 1400.0,
+      "NORTH BAY": 1000.0,
+      "NORTH PERTH MU": 1425.0,
+      "ORILLIA": 1600.0,
+      "OSHAWA": 1600.0,
+      "OTTAWA": 1580.0,
+      "OWEN SOUND": 1085.0,
+      "PEMBROKE": 940.0,
+      "PETAWAWA": 900.0,
+      "PETERBOROUGH": 1200.0,
+      "PORT HOPE": 1550.0,
+      "PRINCE EDWARD COUNTY CY": 1365.0,
+      "SARNIA": 1234.0,
+      "SAUGEEN SHORES T": 1100.0,
+      "SAULT STE. MARIE": 1200.0,
+      "SCUGOG TP": 1025.0,
+      "SOUTH HURON MU": 1000.0,
+      "ST. CATHARINES - NIAGARA": 1226.0,
+      "STRATFORD": 1650.0,
+      "THE NATION / LA NATION M": 875.0,
+      "THUNDER BAY": 1158.0,
+      "TILLSONBURG": 1183.0,
+      "TORONTO": 1780.0,
+      "WEST NIPISSING / NIPISSING OUEST M": 785.0,
+      "WINDSOR": 1177.0,
+      "WOODSTOCK": 1450.0
+    },
+    "Prince Edward Island": {
+      "CHARLOTTETOWN": 946.0,
+      "SUMMERSIDE": 1000.0
+    },
+    "Quebec": {
+      "ALMA": 550.0,
+      "AMOS": 843.0,
+      "BAIE-COMEAU": 686.0,
+      "COWANSVILLE": 750.0,
+      "DOLBEAU-MISTASSINI": 480.0,
+      "DRUMMONDVILLE": 919.0,
+      "FARNHAM": 695.0,
+      "GASPÉ V": 685.0,
+      "GATINEAU": 1250.0,
+      "GRANBY": 790.0,
+      "JOLIETTE": 750.0,
+      "LA TUQUE V": 525.0,
+      "LACHUTE": 710.0,
+      "LES ÎLES-DE-LA-MADELEINE MÉ": 800.0,
+      "MARIEVILLE V": 800.0,
+      "MATANE": 603.0,
+      "MONT-LAURIER V": 600.0,
+      "MONT-TREMBLANT": 700.0,
+      "MONTMAGNY V": 620.0,
+      "MONTRÉAL": 1056.0,
+      "PONT-ROUGE": 780.0,
+      "PRÉVOST V": 800.0,
+      "QUÉBEC": 1034.0,
+      "RAWDON MÉ": 625.0,
+      "RIMOUSKI": 734.0,
+      "RIVIÈRE-DU-LOUP": 685.0,
+      "ROUYN-NORANDA": 708.0,
+      "SAGUENAY": 719.0,
+      "SAINT-FÉLICIEN V": 525.0,
+      "SAINT-GEORGES": 600.0,
+      "SAINT-HYACINTHE": 800.0,
+      "SAINT-RAYMOND V": 545.0,
+      "SAINTE-ADÈLE V": 800.0,
+      "SAINTE-AGATHE-DES-MONTS V": 830.0,
+      "SAINTE-JULIENNE": 900.0,
+      "SAINTE-MARIE": 875.0,
+      "SAINTE-SOPHIE MÉ": 1000.0,
+      "SALABERRY-DE-VALLEYFIELD": 750.0,
+      "SEPT-ÎLES": 795.0,
+      "SHAWINIGAN": 600.0,
+      "SHERBROOKE": 850.0,
+      "SOREL-TRACY": 640.0,
+      "THETFORD MINES": 600.0,
+      "TROIS-RIVIÈRES": 761.0,
+      "VAL-D'OR": 750.0,
+      "VICTORIAVILLE": 774.0
+    },
+    "Saskatchewan": {
+      "ESTEVAN": 900.0,
+      "LLOYDMINSTER": 1180.0,
+      "MOOSE JAW": 1000.0,
+      "NORTH BATTLEFORD": 900.0,
+      "PRINCE ALBERT": 1150.0,
+      "REGINA": 1244.0,
+      "SASKATOON": 1250.0,
+      "SWIFT CURRENT": 800.0,
+      "WEYBURN": 650.0,
+      "YORKTON": 1095.0
+    }
+  },
+  "province_rents": {
+    "Alberta": 1188.0,
+    "British Columbia": 1050.0,
+    "Manitoba": 856.0,
+    "New Brunswick": 775.0,
+    "Newfoundland and Labrador": 733.0,
+    "Nova Scotia": 896.0,
+    "Ontario": 1200.0,
+    "Prince Edward Island": 1000.0,
+    "Quebec": 700.0,
+    "Saskatchewan": 900.0
+  },
+  "schema_version": 1,
+  "sources": [
+    {
+      "confidence": "High",
+      "key": "income",
+      "label": "Statistics Canada Income Explorer percentile cutpoints",
+      "official_url": "https://www12.statcan.gc.ca/census-recensement/2021/dp-pd/dv-vd/inc-rev/index-en.html",
+      "path": "2021/statcan-income-explorer-98-505-X2021002",
+      "role": "Primary income percentile benchmark",
+      "sha256": "95932213a04f36ef81d0e0192fdd5e360cb46232ed7218359c7f998b3843afba",
+      "year": 2020
+    },
+    {
+      "confidence": "High",
+      "key": "income_chart",
+      "label": "Statistics Canada income by age and province",
+      "official_url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1110023901",
+      "path": "2024/statcan-income-by-age-province-11100239/11100239.csv",
+      "role": "Supplemental median-income chart benchmark",
+      "sha256": "b73aef0598f791070912bf6e93ba1671e330175c70a9af834edfb4137db1f45b",
+      "year": 2024
+    },
+    {
+      "confidence": "Medium",
+      "key": "rent",
+      "label": "CMHC percentile rents for urban centres",
+      "official_url": "https://www.cmhc-schl.gc.ca/professionals/housing-markets-data-and-research/housing-data/data-tables/rental-market/percentile-rents-urban-centres",
+      "path": "2025/cmhc-percentile-rents-urban-centres-2025.xlsx",
+      "role": "Province and metro median 1-bedroom rent benchmark",
+      "sha256": "c29aa64f9807808dc6b8c37ef406f474e29b07d656006656acc8451b6092c91d",
+      "year": 2025
+    },
+    {
+      "confidence": "Medium",
+      "key": "asset_resilience",
+      "label": "Statistics Canada asset resilience",
+      "official_url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1110008301",
+      "path": "2023/statcan-asset-resilience-by-province-11100083/11100083.csv",
+      "role": "Provincial dashboard context; not a personal score input",
+      "sha256": "a4ae74e914a18e6ab41488f2017ff98e96125fdbd15467bdf1cc7f087c3169e3",
+      "year": 2023
+    }
+  ]
+}

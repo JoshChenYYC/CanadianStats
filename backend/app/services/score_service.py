@@ -9,7 +9,6 @@ from pathlib import Path
 from typing import Dict, List
 from xml.etree import ElementTree as ET
 
-from app.core.config import settings
 from app.models.score import (
     ScoreBenchmarkProvince,
     ScoreBenchmarksResponse,
@@ -33,6 +32,7 @@ RENT_ONE_BEDROOM_MEDIAN_COLUMN = 28
 METRO_ONE_BEDROOM_HEADER_COLUMN = 12
 METRO_ONE_BEDROOM_MEDIAN_COLUMN = 14
 MAX_LIQUID_MONTHS_OF_RENT = 6.0
+BENCHMARK_ARTIFACT_PATH = Path(__file__).resolve().parents[2] / "data" / "benchmarks.v1.json"
 
 XLSX_MAIN_NS = "http://schemas.openxmlformats.org/spreadsheetml/2006/main"
 XLSX_OFFICE_REL_NS = "http://schemas.openxmlformats.org/officeDocument/2006/relationships"
@@ -97,21 +97,52 @@ class BenchmarkLoadError(RuntimeError):
 
 class ScoreService:
     def __init__(self) -> None:
-        try:
-            self.sources_root = self._resolve_sources_root()
+        self._load_artifact(BENCHMARK_ARTIFACT_PATH)
 
-            self.income_benchmarks = self._load_income_benchmarks(self._required_source_path(INCOME_SOURCE_PATH))
-            self.income_percentile_benchmarks = self._load_income_percentile_benchmarks(
-                self.sources_root / INCOME_PERCENTILE_SOURCE_DIR
+    @classmethod
+    def from_raw_sources(cls, sources_root: Path | None = None) -> "ScoreService":
+        """Build benchmarks from official raw files for artifact generation and audits."""
+        service = cls.__new__(cls)
+        try:
+            service.sources_root = sources_root or service._resolve_sources_root()
+
+            service.income_benchmarks = service._load_income_benchmarks(
+                service._required_source_path(INCOME_SOURCE_PATH)
             )
-            self.resilience_benchmarks = self._load_resilience_benchmarks(
-                self._required_source_path(RESILIENCE_SOURCE_PATH)
+            service.income_percentile_benchmarks = service._load_income_percentile_benchmarks(
+                service.sources_root / INCOME_PERCENTILE_SOURCE_DIR
             )
-            self.rent_benchmarks = self._load_rent_benchmarks(self._required_source_path(RENT_SOURCE_PATH))
-            self.metro_rent_benchmarks = self._load_metro_rent_benchmarks(self._required_source_path(RENT_SOURCE_PATH))
-            self._validate_benchmarks()
+            service.resilience_benchmarks = service._load_resilience_benchmarks(
+                service._required_source_path(RESILIENCE_SOURCE_PATH)
+            )
+            service.rent_benchmarks = service._load_rent_benchmarks(service._required_source_path(RENT_SOURCE_PATH))
+            service.metro_rent_benchmarks = service._load_metro_rent_benchmarks(
+                service._required_source_path(RENT_SOURCE_PATH)
+            )
+            service._validate_benchmarks()
         except (FileNotFoundError, KeyError, ValueError, zipfile.BadZipFile, ET.ParseError) as exc:
             raise BenchmarkLoadError(f"Unable to load score benchmark data: {exc}") from exc
+        return service
+
+    def _load_artifact(self, path: Path) -> None:
+        try:
+            with path.open(encoding="utf-8") as file:
+                payload = json.load(file)
+
+            if payload.get("schema_version") != 1:
+                raise ValueError(f"Unsupported benchmark artifact schema: {payload.get('schema_version')!r}")
+
+            self.artifact_path = path
+            self.artifact_schema_version = 1
+            self.source_metadata = [ScoreSource(**source).model_dump() for source in payload["sources"]]
+            self.income_benchmarks = payload["income_medians"]
+            self.income_percentile_benchmarks = payload["income_percentiles"]
+            self.resilience_benchmarks = payload["asset_resilience"]
+            self.rent_benchmarks = payload["province_rents"]
+            self.metro_rent_benchmarks = payload["metro_rents"]
+            self._validate_benchmarks()
+        except (FileNotFoundError, KeyError, ValueError, json.JSONDecodeError) as exc:
+            raise BenchmarkLoadError(f"Unable to load benchmark artifact {path}: {exc}") from exc
 
     def calculate_score(self, request: ScoreRequest) -> ScoreResponse:
         age_band = self._get_age_band(request.age)
@@ -157,11 +188,10 @@ class ScoreService:
             100,
         )
 
-        overall_score = round((income_score * 0.45) + (rent_score * 0.35) + (cushion_score * 0.20), 1)
-        percentile_estimate = max(1, min(99, round(overall_score)))
-        cooked_tier = self._tier_for_score(overall_score)
+        financial_score = round((income_score * 0.45) + (rent_score * 0.35) + (cushion_score * 0.20), 1)
+        cooked_tier = self._tier_for_score(financial_score)
         roast_line = self._build_roast_line(
-            overall_score=overall_score,
+            financial_score=financial_score,
             income_score=income_score,
             rent_score=rent_score,
             cushion_score=cushion_score,
@@ -210,18 +240,16 @@ class ScoreService:
         ]
 
         notes = [
-            "Overall percentile is still a blended estimate across income, rent, and cushion. Only the Income section uses direct Census percentile cutpoints.",
+            "The financial score is a heuristic blend of income, rent pressure, and cushion. Only the Income section is a Census-derived percentile estimate.",
             f"Income uses 2021 Census Income Explorer cutpoints for {INCOME_PERCENTILE_SOURCE_LABEL.lower()}, {request.province}, ages {income_percentile_age_band.replace(' years', '')}, income year {INCOME_PERCENTILE_YEAR}.",
             f"Rent uses a 2025 CMHC median 1-bedroom benchmark for {rent_benchmark_label} when available, otherwise the province fallback.",
             f"Asset resilience context comes from 2023 Statistics Canada data; {request.province} sits at {resilience_rate:.1f}% for people aged 18 to 64 being resilient for at least three months.",
         ]
 
         return ScoreResponse(
-            percentile_estimate=percentile_estimate,
+            financial_score=financial_score,
             cooked_tier=cooked_tier,
             roast_line=roast_line,
-            overall_score=overall_score,
-            confidence="Medium",
             metrics=metrics,
             highlights=ScoreHighlights(
                 age_band=age_band,
@@ -243,41 +271,8 @@ class ScoreService:
 
     def get_sources(self) -> ScoreSourcesResponse:
         return ScoreSourcesResponse(
-            sources_root=str(self.sources_root),
-            sources=[
-                ScoreSource(
-                    key="income",
-                    label="Statistics Canada Income Explorer percentile cutpoints",
-                    year=INCOME_PERCENTILE_YEAR,
-                    role="Primary income percentile benchmark",
-                    path=INCOME_PERCENTILE_SOURCE_DIR.as_posix(),
-                    confidence="High",
-                ),
-                ScoreSource(
-                    key="income_chart",
-                    label="Statistics Canada income by age and province",
-                    year=2024,
-                    role="Supplemental median-income chart benchmark",
-                    path=INCOME_SOURCE_PATH.as_posix(),
-                    confidence="High",
-                ),
-                ScoreSource(
-                    key="rent",
-                    label="CMHC percentile rents for urban centres",
-                    year=2025,
-                    role="Primary province-level median 1-bedroom rent benchmark",
-                    path=RENT_SOURCE_PATH.as_posix(),
-                    confidence="Medium",
-                ),
-                ScoreSource(
-                    key="asset_resilience",
-                    label="Statistics Canada asset resilience",
-                    year=2023,
-                    role="Savings and cushion context",
-                    path=RESILIENCE_SOURCE_PATH.as_posix(),
-                    confidence="Medium",
-                ),
-            ],
+            schema_version=self.artifact_schema_version,
+            sources=[ScoreSource(**source) for source in self.source_metadata],
         )
 
     def get_benchmarks(self) -> ScoreBenchmarksResponse:
@@ -356,12 +351,8 @@ class ScoreService:
         return benchmarks
 
     def _resolve_sources_root(self) -> Path:
-        candidates = []
-        if settings.BENCHMARK_SOURCES_DIR:
-            candidates.append(Path(settings.BENCHMARK_SOURCES_DIR))
-
         project_root = Path(__file__).resolve().parents[3]
-        candidates.extend([project_root / "sources", Path("/sources")])
+        candidates = [project_root / "sources", Path("/sources")]
 
         for candidate in candidates:
             if candidate.exists():
@@ -852,7 +843,7 @@ class ScoreService:
     def _build_roast_line(
         self,
         *,
-        overall_score: float,
+        financial_score: float,
         income_score: float,
         rent_score: float,
         cushion_score: float,
@@ -864,7 +855,7 @@ class ScoreService:
             key=lambda item: item[1],
         )[0]
 
-        if overall_score >= 85:
+        if financial_score >= 85:
             return "Disgustingly responsible. Your group chat is going to hate this."
         if weakest == "rent" and rent_burden >= 0.4:
             return "Your paycheck clocks in, then your rent clocks it right back out."

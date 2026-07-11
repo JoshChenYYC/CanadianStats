@@ -28,7 +28,7 @@ export async function GET() {
     try {
       console.log(`Checking backend health at: ${apiUrl}`);
 
-      const response = await fetch(`${apiUrl}/`, {
+      const response = await fetch(`${apiUrl}/health`, {
         method: 'GET',
         headers: {
           'Accept': 'application/json',

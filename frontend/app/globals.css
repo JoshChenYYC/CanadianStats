@@ -749,7 +749,6 @@
     border-radius: 8px;
     border-color: var(--line);
     background: rgba(255, 255, 255, 0.76);
-    animation: stat-refresh 180ms ease both;
     transition: border-color 180ms ease, background 180ms ease, transform 180ms ease;
   }
 
@@ -766,8 +765,35 @@
   }
 
   .stat-value {
-    @apply text-3xl font-black leading-none text-neutral-950;
+    @apply block overflow-hidden text-3xl font-black leading-none text-neutral-950;
     font-variant-numeric: tabular-nums;
+    height: 1em;
+  }
+
+  .stat-value-reel {
+    position: relative;
+    display: block;
+    height: 1em;
+  }
+
+  .stat-value-number {
+    position: absolute;
+    inset: 0 auto auto 0;
+    display: block;
+    white-space: nowrap;
+    will-change: transform, opacity;
+  }
+
+  .stat-value-number.is-old {
+    animation: counter-roll-out 360ms cubic-bezier(0.55, 0, 0.7, 0.25) both;
+  }
+
+  .stat-value-number.is-new {
+    animation: counter-roll-in 420ms cubic-bezier(0.2, 0.78, 0.25, 1) both;
+  }
+
+  .stat-value-reel.is-static .stat-value-number.is-new {
+    animation: none;
   }
 
   .stats-charts-grid {
@@ -1001,10 +1027,22 @@
     box-shadow: 0 18px 40px rgba(70, 92, 118, 0.08);
   }
 
-  @keyframes stat-refresh {
+  @keyframes counter-roll-out {
     from {
-      opacity: 0.62;
-      transform: translateY(5px);
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    to {
+      opacity: 0;
+      transform: translateY(-105%);
+    }
+  }
+
+  @keyframes counter-roll-in {
+    from {
+      opacity: 0;
+      transform: translateY(105%);
     }
 
     to {
@@ -1014,8 +1052,9 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .stat-card,
     .stat-card:hover,
+    .stat-value-number.is-old,
+    .stat-value-number.is-new,
     .bar-row,
     .bar-row:hover,
     .bar-meter span,
@@ -1023,6 +1062,11 @@
       animation: none;
       transition: none;
       transform: none;
+      opacity: 1;
+    }
+
+    .stat-value-number.is-old {
+      display: none;
     }
   }
 }

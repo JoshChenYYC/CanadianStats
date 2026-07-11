@@ -45,7 +45,7 @@ def run_case(service: ScoreService, name: str, request: ScoreRequest) -> None:
     assert_finite_numbers(response_dict)
     assert_no_non_finite_text(response_dict)
     print(
-        f"{name}: score={response.overall_score}, percentile={response.percentile_estimate}, "
+        f"{name}: financial_score={response.financial_score}, "
         f"tier={response.cooked_tier}, rent_burden={response.highlights.rent_burden}"
     )
 

@@ -8,23 +8,8 @@ class Settings(BaseSettings):
 
     # Application
     ENVIRONMENT: str = "development"
-    BENCHMARK_SOURCES_DIR: str = ""
-
     # CORS
     CORS_ORIGINS: Union[List[str], str] = ["http://localhost:3000"]
-
-    # Supabase
-    SUPABASE_URL: str = ""
-    SUPABASE_SERVICE_KEY: str = ""
-
-    # LLM
-    OPENAI_API_KEY: str = ""
-    ANTHROPIC_API_KEY: str = ""
-
-    # Vector Database
-    QDRANT_URL: str = ""
-    QDRANT_API_KEY: str = ""
-    QDRANT_COLLECTION_NAME: str = "default_collection"
 
     class Config:
         env_file = ".env"

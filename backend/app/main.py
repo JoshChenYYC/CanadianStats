@@ -4,11 +4,12 @@ from starlette.middleware.base import BaseHTTPMiddleware
 
 from app.api.router import api_router
 from app.core.config import settings
+from app.services.score_service import BenchmarkLoadError, get_score_service
 
 app = FastAPI(
     title="How Cooked Am I Backend",
     description="Scoring API for the Canadian finance roast card app.",
-    version="0.1.0",
+    version="1.0.0",
 )
 
 
@@ -46,8 +47,22 @@ app.include_router(api_router, prefix="/api")
 
 @app.get("/")
 async def root():
-    """Health check endpoint."""
-    return {"status": "online", "environment": settings.ENVIRONMENT, "version": "0.1.0"}
+    """Service metadata endpoint."""
+    return {"name": "CanadianStats API", "status": "online", "version": "1.0.0"}
+
+
+@app.get("/health")
+async def health():
+    """Confirm the API and committed benchmark artifact are ready."""
+    try:
+        service = get_score_service()
+        return {
+            "status": "healthy",
+            "benchmark_schema_version": service.artifact_schema_version,
+            "provinces": len(service.income_benchmarks),
+        }
+    except BenchmarkLoadError as exc:
+        return Response(content=str(exc), status_code=503, media_type="text/plain")
 
 
 if __name__ == "__main__":

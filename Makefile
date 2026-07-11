@@ -1,90 +1,41 @@
-.PHONY: dev dev-frontend dev-backend prod prod-frontend prod-backend clean help
-.PHONY: db-migration-new db-apply db-list db-push db-status
+.PHONY: dev dev-frontend dev-backend prod clean install-frontend build-frontend install-backend test-backend build-benchmarks check-benchmarks help
 
-# Default target
 .DEFAULT_GOAL := help
 
-# Colors for terminal output
-GREEN=\033[0;32m
-YELLOW=\033[0;33m
-RED=\033[0;31m
-NC=\033[0m # No Color
+dev: ## Start the Docker development stack
+	docker compose up
 
-# Development environment
-dev: ## Start the full development environment
-	@echo "${GREEN}Starting full development environment...${NC}"
-	docker-compose up
+dev-frontend: ## Start only the frontend container
+	docker compose up frontend
 
-dev-frontend: ## Start only the frontend development server
-	@echo "${GREEN}Starting frontend development server...${NC}"
-	docker-compose up frontend
+dev-backend: ## Start only the backend container
+	docker compose up backend
 
-dev-backend: ## Start only the backend development server
-	@echo "${GREEN}Starting backend development server...${NC}"
-	docker-compose up backend
+prod: ## Start the local production Docker stack
+	docker compose -f docker-compose.prod.yml up -d
 
-# Production environment
-prod: ## Start the full production environment
-	@echo "${GREEN}Starting full production environment...${NC}"
-	docker-compose -f docker-compose.prod.yml up -d
+clean: ## Stop local containers and remove their volumes
+	docker compose down -v
+	docker compose -f docker-compose.prod.yml down -v
 
-prod-frontend: ## Start only the frontend production server
-	@echo "${GREEN}Starting frontend production server...${NC}"
-	docker-compose -f docker-compose.prod.yml up -d frontend
-
-prod-backend: ## Start only the backend production server
-	@echo "${GREEN}Starting backend production server...${NC}"
-	docker-compose -f docker-compose.prod.yml up -d backend
-
-# Clean up
-clean: ## Remove containers and volumes
-	@echo "${YELLOW}Cleaning up containers and volumes...${NC}"
-	docker-compose down -v
-	docker-compose -f docker-compose.prod.yml down -v
-
-# Frontend helpers
-install-frontend: ## Install frontend dependencies locally
-	@echo "${GREEN}Installing frontend dependencies...${NC}"
+install-frontend: ## Install frontend dependencies
 	cd frontend && npm install
 
-build-frontend: ## Build frontend for production
-	@echo "${GREEN}Building frontend for production...${NC}"
+build-frontend: ## Build the production frontend
 	cd frontend && npm run build
 
-# Backend helpers
-install-backend: ## Install backend dependencies locally
-	@echo "${GREEN}Installing backend dependencies...${NC}"
+install-backend: ## Install backend dependencies
 	cd backend && pip install -r requirements.txt
 
-# Supabase database migrations (all for remote database)
-db-migration-new: ## Create a new migration file (Usage: make db-migration-new name=create_users_table)
-	@echo "${GREEN}Creating new migration file: $(name)${NC}"
-	supabase migration new $(name)
+test-backend: ## Run backend tests
+	cd backend && python -m unittest discover -s app/tests -v
 
-db-apply: ## Apply pending migrations to the remote database
-	@echo "${GREEN}Applying pending migrations to remote database...${NC}"
-	supabase db push
+build-benchmarks: ## Regenerate the compact benchmark artifact from raw sources
+	cd backend && python scripts/generate_benchmarks.py
 
-db-list: ## List all applied migrations on the remote database
-	@echo "${GREEN}Listing applied migrations on remote database...${NC}"
-	supabase migration list
+check-benchmarks: ## Check the artifact against locally available raw sources
+	cd backend && python scripts/generate_benchmarks.py --check
 
-db-push: ## Push migrations to remote Supabase project (same as db-apply)
-	@echo "${GREEN}Pushing migrations to remote project...${NC}"
-	supabase db push
-
-db-status: ## Show pending migrations status
-	@echo "${GREEN}Checking migration status...${NC}"
-	@echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
-	@echo "${YELLOW}Migration status (via supabase migration list):${NC}"
-	@supabase migration list || echo "  Failed to get migration status"
-	@echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
-	@echo "${YELLOW}Migration files in project:${NC}"
-	@ls -1 supabase/migrations/*.sql 2>/dev/null | sed 's/.*\//  /' || echo "  None"
-
-# Help command
-help: ## Show this help
+help: ## Show available commands
 	@echo "Usage: make [target]"
-	@echo ""
-	@echo "Targets:"
-	@grep -E '^[a-zA-Z_-]+:.*?## .*$$' $(MAKEFILE_LIST) | sort | awk 'BEGIN {FS = ":.*?## "}; {printf "  \033[36m%-20s\033[0m %s\n", $$1, $$2}'
+	@grep -E '^[a-zA-Z_-]+:.*?## .*$$' $(MAKEFILE_LIST) | sort
